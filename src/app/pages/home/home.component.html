@@ -1,4 +1,71 @@
-<div class="justify-center flex pt-10">
+<div class="justify-center align-center flex pt-[150px]">
     <p class="text-5xl">Bienvenidos al sitio de empleados de Duventus</p>
 </div>
-
+<form (ngSubmit)="guardarDatos()">
+    <div class="grid justify-center align-center p-[100px]">
+        <div class="flex justify-center align-center">
+            <label class="p-3 m-3 text-xl font-bold">Nombre:</label>
+            <input type="text" [(ngModel)]="datos.nombre" name="nombre" placeholder="Ingresa tu nombre"
+                class="p-3 m-3 w-1/2 rounded-xl border-2 border-solid">
+        </div>
+        <div class="flex justify-center align-center">
+            <div class="flex justify-start align-start">
+                <label class="p-3 m-3 text-xl font-bold">Apellido paterno:</label>
+                <input type="text" [(ngModel)]="datos.apellidoPaterno" name="apellidoPaterno"
+                    placeholder="Apellido paterno" 
+                    class="p-3 m-3 grid
+                     rounded-xl border-2 border-solid">
+            </div>
+            <div class="flex justify-start align-start">
+                <label class="p-3 m-3 text-xl font-bold">Apellido materno:</label>
+                <input type="text" [(ngModel)]="datos.apellidoMaterno" name="apellidoMaterno"
+                    placeholder="Apellido materno" 
+                    class="p-3 m-3 grid rounded-xl border-2 
+                    border-solid">
+            </div>
+        </div>
+        <div class="flex justify-start align-start">
+            <div class="flex justify-start align-start">
+                <label class="p-3 m-3 text-xl font-bold">RFC:</label>
+                <input type="text" [(ngModel)]="datos.rfc" name="rfc" placeholder="Ingresa tu RFC"
+                    class="p-3 m-3 grid rounded-xl border-2 border-solid">
+            </div>
+            <div class="flex justify-start align-start">
+                <label class="p-3 m-3 text-xl font-bold">Fecha de nacimiento:</label>
+                <input type="text" [(ngModel)]="datos.fechaNacimiento" name="fechaNacimiento"
+                    placeholder="fecha de nacimiento" class="p-3 m-3 grid rounded-xl border-2 border-solid">
+            </div>
+        </div>
+        <div class="flex justify-center align-center">
+            <label class="p-3 m-3 text-xl font-bold">Tipo de empleado:</label>
+            <select [(ngModel)]="datos.tipoEmpleado" name="tipoEmpleado"
+                class="p-3 m-3 w-64 rounded-xl border-2 border-solid">
+                <option value="" disabled>Elige una opcion</option>
+                <option value="Local">Local</option>
+                <option value="Externo">Externo</option>
+            </select>
+        </div>
+        <div class="flex justify-center align-center">
+            <label class="p-3 m-3 text-xl font-bold">Salario por hora:</label>
+            <input type="text" [(ngModel)]="datos.salarioHora" name="salarioHora" placeholder="Ingresa tu nombre"
+                class="p-3 m-3 w-64 rounded-xl border-2 border-solid">
+        </div>
+        <div class="flex justify-center align-center">
+            <label class="p-3 m-3 text-xl font-bold">Horas trabajadas por semana:</label>
+            <input type="text" [(ngModel)]="datos.horasTrabajadas" name="horasTrabajadas"
+                placeholder="Ingresa tu nombre" class="p-3 m-3 w-64 rounded-xl border-2 border-solid">
+        </div>
+        <div class="flex p-[10px] justify-center align-center">
+            <div>
+                <button type="submit" class="p-2 m-2 h-[50px] w-[150px]
+                 rounded-lg border-2 border-black
+                 bg-blue-500 font-bold hover:bg-blue-100">Guardar</button>
+            </div>
+            <div>
+                <button type="button" (click)="limpiarFormulario()" class="p-2 m-2 h-[50px] w-[150px] 
+                rounded-lg border-2 border-black 
+                bg-gray-300 font-bold hover:bg-gray-100">Limpiar</button>
+            </div>
+        </div>
+    </div>
+</form>
